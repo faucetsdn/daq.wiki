@@ -4,6 +4,7 @@
         * [[Getting started with DAQ]]
         * [[Set up the DAQ dashboard]]
         * [[Using DAQ with an OpenFlow switch]]
+        * [[Device testing workflow]]
     * [[MUD file specification and flow testing]]
         * [[MUD files and ACLs]]
         * [[Device specifications and groups]]
