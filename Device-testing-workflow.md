@@ -6,7 +6,8 @@ You will:
 3. Select the tests to be run for the device,
 4. Execute the tests,
 5. Edit the report that has been output to include summary notes,
-6. Optionally store the report in a repository supporting revision history.
+6. Store the report in a repository supporting revision history.
+7. Convert the report from markdown to PDF so that it can be distributed and stored on a different system.
 
 ## Prerequisites
 
