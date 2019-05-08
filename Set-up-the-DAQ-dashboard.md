@@ -25,7 +25,7 @@ Add the hosting GCP project to link it to this Firebase setup.
 Navigate to the [Google Cloud Platform (GCP) service accounts page]
 (https://console.cloud.google.com/iam-admin/serviceaccounts?project=daq-project) and create a new service account with a meaningful name.
 
-Add the _Pub/Sub Admin_ and _Storage Admin_ roles.
+Add the _Pub/Sub Admin_, _Storage Admin_, _Cloud Datastore User_, and _Firebase Admin_ roles.
 
 Create a new private key.
 
@@ -44,6 +44,12 @@ There should be something in the top 10-20 startup log lines that look something
      <br>`INFO:gcp:Initialized gcp publisher client daq-project:daq-testlab`
 
 Follow the [Firebase CLI setup instructions](https://firebase.google.com/docs/cli/).
+
+Run `npm install firebase-functions firebase-admin`
+
+Goto the 'daq/firebase/functions` directory.
+
+Run `npm install`
 
 Goto the 'daq/firebase/` directory.
 
