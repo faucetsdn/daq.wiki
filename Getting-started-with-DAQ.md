@@ -136,7 +136,7 @@ INFO:runner:Test ping dummy01->gw01
 INFO:runner:Test ping dummy01->192.168.84.1
 INFO:runner:Test ping gw01->dummy01 from 192.168.84.1
 INFO:gateway:Attaching target 1 to gateway group 9a02571e8f00
-INFO:host:Creating report as inst/report_9a02571e8f00_2018-11-24T22:32:58.txt
+INFO:host:Creating report as inst/reports/report_9a02571e8f00_2018-11-24T22:32:58.txt
 INFO:runner:Target port 1 registered 9a:02:57:1e:8f:00
 INFO:host:Target port 1 initializing...
 INFO:network:Creating mirror pair mirror-01 <-> mirror-01-ext at 1001
@@ -208,7 +208,7 @@ bd1114d18b2c daq/faucet      "/usr/local/bin/entr…"       32 seconds ago  Up 2
 a5fd5cc321d4 daq/faux        "bin/start_faux"             34 seconds ago  Up 32 seconds                        daq-faux
 </pre>
 
-After successfully exiting the test, DAQ will have created a report in the ```inst``` folder. In this case the report is named ```inst/report_9a02571e8f00_2018-11-24T22:32:58.txt```, showing the ethernet MAC address and report date in the name.
+After successfully exiting the test, DAQ will have created a report in the ```inst``` folder. In this case the report is named ```inst/reports/report_9a02571e8f00_2018-11-24T22:32:58.txt```, showing the ethernet MAC address and report date in the name.
 
 ## Configuration with single physical ethernet interface
 
