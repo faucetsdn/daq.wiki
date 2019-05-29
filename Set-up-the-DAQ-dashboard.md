@@ -45,7 +45,7 @@ There should be something in the top 10-20 startup log lines that look something
 
 Follow the [Firebase CLI setup instructions](https://firebase.google.com/docs/cli/).
 
-Run `npm install firebase-functions firebase-admin`
+Run `npm install -g firebase-functions firebase-admin`
 
 Goto the 'daq/firebase/functions` directory.
 
