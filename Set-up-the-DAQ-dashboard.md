@@ -1,10 +1,10 @@
 The DAQ command line interface (CLI) output is very informative and, together with the report output, gives detailed information about which tests have been successful and which ones have failed.
 
-In addition to the CLI output and reports, DAQ offers the possibility to show the status of the tests via a web based application that uses the Google Cloud Platform and Firebase infrastructure. [SD - This application can graphically display test results as the application runs]
+In addition to the CLI output and reports, DAQ offers the possibility to show the status of the tests via a web based application that uses the Google Cloud Platform and Firebase infrastructure. 
 
 The web based application is particularly useful when continuously testing multiple devices, since it provides a mean to do remote monitoring while tests are being executed.
 
-In this tutorial you will set up the Firebase-hosted [SD - Firebase host]
+In this tutorial you will set up the Firebase-hosted
 
 ## Pre-requisites
 
@@ -27,7 +27,7 @@ Navigate to the [Google Cloud Platform (GCP) service accounts page]
 
 Add the _Pub/Sub Admin_, _Storage Admin_, _Cloud Datastore User_, and _Firebase Admin_ roles.
 
-Create a new private key. [SD - Create a new private key, and download the key]
+Create a new private key.
 
 ### DAQ setup
 
@@ -35,7 +35,7 @@ Install the downloaded key into DAQ.
 
 Copy the download JSON key file to the `daq/local/` directory. 
 
-Edit `daq/local/system.conf` to specify the `gcp_cred` setting to point to the downloaded file (with a path relative to the `daq/` install directory), e.g. `gcp_cred=local/daq-testlab-de56aa4b1e47.json`. [SD: NOTE: you must reference the location of this file in system.conf, and be sure the contents of the key specified in system.conf is correct, to insure the test results are correctly displayed]
+Edit `daq/local/system.conf` to specify the `gcp_cred` setting to point to the downloaded file (with a path relative to the `daq/` install directory), e.g. `gcp_cred=local/daq-testlab-de56aa4b1e47.json`. 
 
 Start DAQ (`cmd/run`)
 
