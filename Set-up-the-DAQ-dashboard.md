@@ -4,7 +4,9 @@ In addition to the CLI output and reports, DAQ offers the possibility to show th
 
 The web based application is particularly useful when continuously testing multiple devices, since it provides a mean to do remote monitoring while tests are being executed.
 
-In this tutorial you will set up the Firebase-hosted
+In this tutorial you will set up the Firebase-hosted DAQ dashboard.
+
+The dashboard is written in vanilla JS; the only dependencies are firebase JavaScript libraries imported in the `<head>` tag of index.html.
 
 ## Pre-requisites
 
@@ -13,6 +15,14 @@ You will need to have a [[Google Cloud Platform]](https://cloud.google.com/) (GC
 ## Initial Setup
 
 TODO - expand and complete, adding snapshots
+
+NOTES:
+ - Add in a note of firebase use --add
+ - Snapshot of select datastore on firebase
+ - Snapshot of firestore api error
+ - Mention you need to enable storage in firebase
+ - Must copy module_config.json in local/site
+
 
 ### Cloud setup
 
@@ -100,6 +110,6 @@ and filed under `origin/{accountId}` (the name of the service account) of the DA
 
 The test [Web Application](https://daq-project.firebaseapp.com/) (again, will have to substitute the appropriate `projectId`),
 should show a list of all accounts with ingested data. If nothing is showing here, or the `accountId` is missing,
-check the web dev console to see if there's any obvious errors.
+check the JS console in your browser to see if there's any obvious errors.
 
 Go to the next tutorial > [[Using DAQ with an OpenFlow switch]]
