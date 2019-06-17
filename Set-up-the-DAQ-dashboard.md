@@ -6,38 +6,39 @@ The web based application is particularly useful when continuously testing multi
 
 In this tutorial you will set up the Firebase-hosted DAQ dashboard.
 
-The dashboard is written in vanilla JS; the only dependencies are firebase JavaScript libraries imported in the `<head>` tag of index.html.
+The dashboard running in-browser is written in vanilla JS; the only dependencies are firebase JavaScript libraries imported in the `<head>` tag of index.html.
 
 ## Pre-requisites
 
 You will need to have a [[Google Cloud Platform]](https://cloud.google.com/) (GCP) account.
 
-## Initial Setup
-
-TODO - expand and complete, adding snapshots
-
-NOTES:
- - Add in a note of firebase use --add
- - Snapshot of select datastore on firebase
- - Snapshot of firestore api error
- - Mention you need to enable storage in firebase
- - Must copy module_config.json in local/site
-
-
 ### Cloud setup
 
-Set up a dedicated GCP project.
+ - Set up a dedicated GCP project.
 
-Goto the [Firebase Console](https://console.firebase.google.com/) and add a new project.
+ - Goto the [Firebase Console](https://console.firebase.google.com/) and add a new project. You don't need to sign up to Firebase separately after signing up for GCP.
 
-Add the hosting GCP project to link it to this Firebase setup.
+ - Add the hosting GCP project to link it to this Firebase setup.
 
-Navigate to the [Google Cloud Platform (GCP) service accounts page]
+ - Enable storage on Firebase (simply click on the storage tab and follow the on-screen instructions):
+
+ ![enable-firebase-storage](https://user-images.githubusercontent.com/5684825/59599829-6eb22000-90f7-11e9-95fa-35168f8fc83c.png)
+
+ - If you see an error concerning the Firebase API:
+
+ ![firebase-api-error](https://user-images.githubusercontent.com/5684825/59598957-4f19f800-90f5-11e9-9bab-1fff93274de2.png)
+
+ you will need to enable 'Datastore Mode' in the 'Cloud Firestore' tab on GCP
+
+ - Navigate to the [Google Cloud Platform (GCP) service accounts page]
 (https://console.cloud.google.com/iam-admin/serviceaccounts?project=daq-project) and create a new service account with a meaningful name.
 
-Add the _Pub/Sub Admin_, _Storage Admin_, _Cloud Datastore User_, and _Firebase Admin_ roles.
+- Add the _Pub/Sub Admin_, _Storage Admin_, _Cloud Datastore User_, and _Firebase Admin_ roles.
 
-Create a new private key.
+- Create a new private key.
+
+- Finally, you will need to copy your module_config.json from misc/ to local/site
+
 
 ### DAQ setup
 
@@ -53,7 +54,7 @@ There should be something in the top 10-20 startup log lines that look something
      <br>`INFO:gcp:Loading gcp credentials from local/daq-testlab-de56aa4b1e47.json`
      <br>`INFO:gcp:Initialized gcp publisher client daq-project:daq-testlab`
 
-Follow the [Firebase CLI setup instructions](https://firebase.google.com/docs/cli/).
+Follow the [Firebase CLI setup instructions](https://firebase.google.com/docs/cli/). It is *strongly* recommended that you use [nvm](https://github.com/nvm-sh/nvm) to install Node.js. nvm is a very powerful bash script that allows multiple versions of Node.js to be installed on one host machine.
 
 Run `npm install -g firebase-functions firebase-admin`
 
@@ -63,7 +64,7 @@ Run `npm install`
 
 Goto the 'daq/firebase/` directory.
 
-Run `firebase use` to set the GCP project to use (as created above).
+Run `firebase use --add` to set the GCP project to use (as created above).
 
 Run `firebase deploy` to deploy the necessary parts of the system.
 
