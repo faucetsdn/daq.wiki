@@ -22,7 +22,7 @@ You will need to have a [[Google Cloud Platform]](https://cloud.google.com/) (GC
 
  - Enable storage on Firebase (simply click on the storage tab and follow the on-screen instructions):
 
- ![enable-firebase-storage](https://user-images.githubusercontent.com/5684825/59599829-6eb22000-90f7-11e9-95fa-35168f8fc83c.png)
+ <img width="250" alt="enable-firebase-storage" src="https://user-images.githubusercontent.com/5684825/59600217-8342e800-90f8-11e9-9e55-18adf943c012.png">
 
  - If you see an error concerning the Firebase API:
 
