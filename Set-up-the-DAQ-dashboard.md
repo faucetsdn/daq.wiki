@@ -28,7 +28,7 @@ You will need to have a [[Google Cloud Platform]](https://cloud.google.com/) (GC
 
  ![firebase-api-error](https://user-images.githubusercontent.com/5684825/59598957-4f19f800-90f5-11e9-9bab-1fff93274de2.png)
 
- you will need to enable 'Datastore Mode' in the 'Cloud Firestore' tab on GCP
+ you will need to enable 'Native Mode' in the 'Cloud Firestore' tab on GCP
 
  - Navigate to the [Google Cloud Platform (GCP) service accounts page]
 (https://console.cloud.google.com/iam-admin/serviceaccounts?project=daq-project) and create a new service account with a meaningful name.
