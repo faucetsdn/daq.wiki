@@ -27,13 +27,16 @@ cd daq
 and run the installation with this command:
 
 ```
-sudo bin/setup_base
+bin/setup_base
 ```
-The ```setup_base``` command installs a minimum set of basic packages, including [docker](https://www.docker.com/) and [Open vSwitch](http://www.openvswitch.org/),
+You will be asked to enter your administration password.
+
+The ```setup_base``` command installs a minimum set of basic packages, including [docker](https://www.docker.com/) and [Open vSwitch](http://www.openvswitch.org/).
 
 ```
-sudo bin/setup_dev
+bin/setup_dev
 ```
+
 The ```setup_dev``` command installs the development environment dependencies, including python3, various network tools, a Java development kit and specific versions of Mininet and Faucet. The setup of the development environment is required to work with ```mudacl```, the MUD ACL genenerator.
 
 Once the base and development software packages are installed, build DAQ with the following command:
@@ -55,9 +58,9 @@ tail -f build/docker_build.aardvark
 Once DAQ has been built, execute this command to run the DAQ tests for the first time.
 
 ```
-sudo cmd/run -s
+cmd/run -s
 ```
-This command creates the ```local``` directory and copies the ```misc/system_base.conf``` file into it with the new name ```local/system.conf```.
+This command will ask you for the administration password and creates the ```local``` directory and copies the ```misc/system_base.conf``` file into it with the new name ```local/system.conf```.
 
 It then activates Open vSwitch, configures Faucet with a single virtual ethernet port (```faux```) and executes the tests. The option ```-s``` stands for "single shot" and executes the tests only once.
 
@@ -263,7 +266,7 @@ source misc/system.conf
 Now connect a device to the USB ethernet adapter, and execute again the "single shot" tests:
 
 ```
-sudo cmd/run -s
+cmd/run -s
 ```
 
 ## Configuration with multiple virtual and physical ethernet interfaces
@@ -503,5 +506,14 @@ INFO:mininet:gw02
 INFO:mininet:*** Done
 INFO:runner:Done with runner.
 </pre>
+
+## Troubleshooting
+
+Sometimes using `sudo` can leave the files with the wrong ownership.
+To revert them to the current user, use the following command:
+
+```
+sudo chown $USER -R /path/to/daq
+```
 
 Go to the next tutorial > [[Set up the DAQ dashboard]]
