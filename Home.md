@@ -8,7 +8,7 @@ At the basis of the DAQ framework there is the idea to apply security principles
 
 ### Pre-requisites and software dependencies
 
-To get started with DAQ and to do the tutorials you need to have a computer with at least 2GB or RAM and 10GB of free disk storage.
+To get started with DAQ and to do the tutorials you need to have a computer with at least 2GB of RAM and 10GB of free disk storage.
 
 DAQ has many software dependencies, but it simplifies the installation to the end user by providing scripts that automate the installation of its software dependencies for basic and development mode operation.
 
