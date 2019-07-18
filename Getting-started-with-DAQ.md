@@ -509,11 +509,33 @@ INFO:runner:Done with runner.
 
 ## Troubleshooting
 
+### `sudo` and file ownership
+
 Sometimes using `sudo` can leave the files with the wrong ownership.
 To revert them to the current user, use the following command:
 
 ```
 sudo chown $USER -R /path/to/daq
 ```
+
+### Corporate antivirus/DNS, DAQ and VMs
+
+Sometimes, corporate IT departments install software that rewrite SSL certificates. This could mean that you won't be able to download various packages necessary to build and run DAQ, e.g. parts of gradle, various debian packages etc etc from `https://` URLs. This issue is most prevalent if you're running a virtual machine on your corporate laptop (e.g. via Parallels/VirtualBox/Hyper-V)
+
+The generalised (but by no means complete) solution is to contact your IT department and install the root certificate into your debian flavoured VM and, most imporantly for DAQ, the open-jdk .truststore. This should fix any issues you're having navigating to URLs you can access _just fine_ on your company approved operating system. The steps are as follows:
+
+- Get the root certificate from your IT department, preferably in `.cer` format (this method has been tested with the Cisco Umbrella root cert)
+- Convert your `.cer` cert to a `.crt`
+- Add it to your operating system's certificate store
+- Remember to refresh your OS's idea of the certificate store (OS dependent)
+- Add the certificate to the Java truststore
+    - DAQ uses open-jdk-8, if you're using enterprise Java there will be a separate truststore 
+
+Sources:
+
+- *The cert needs to be converted to crt (not just renamed):* https://askubuntu.com/questions/73287/how-do-i-install-a-root-certificate
+- And then added to the ubuntu cert store
+- Refresh the ubuntu cert store
+- *Then convert to .der and add to the open-jdk truststore:* https://plone.lucidsolutions.co.nz/linux/java/how-to-add-a-certificate-authority-ca-certificate-to-the-openjdk-cacerts
 
 Go to the next tutorial > [[Set up the DAQ dashboard]]
