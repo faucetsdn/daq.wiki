@@ -529,7 +529,8 @@ The generalised (but by no means complete) solution is to contact your IT depart
 - Add it to your operating system's certificate store
 - Remember to refresh your OS's idea of the certificate store (OS dependent)
 - Add the certificate to the Java truststore
-    - DAQ uses open-jdk-8, if you're using enterprise Java there will be a separate truststore 
+    - DAQ uses open-jdk-8, if you're using enterprise Java there will be a separate truststore
+    - NB: For a fresh install of open-jdk, the default truststore password should be `changeit`
 
 Sources:
 
