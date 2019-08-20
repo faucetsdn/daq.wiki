@@ -1,54 +1,59 @@
 In this tutorial you will go through the workflow to test a physical device with DAQ, generating test reports that can be stored in a repository supporting revision history.
 
 You will:
-1. Edit a file to describe the physical device,
-2. Set up DAQ in test lab mode,
-3. Select the tests to be run for the device,
-4. Execute the tests,
-5. Edit the report that has been output to include summary notes,
-6. Store the report in a repository supporting revision history.
-7. Convert the report from markdown to PDF so that it can be distributed and stored on a different system.
+1. Set up DAQ in test lab mode,
+2. Set up the reporting template,
+3. Edit a file to describe the physical device,
+4. Select the tests to be run for the device,
+5. Execute the tests,
+6. Edit the report that has been output to include summary notes,
+7. Store the report in a repository supporting revision history.
+8. Convert the report from markdown to PDF so that it can be distributed and stored on a different system.
 
 ## Prerequisites
 
 The prerequisites for this tutorial are:
 
 1. a good understanding of to set up and run DAQ
-2. having [[set up the DAQ dashboard]]
-
-## Reporting
-
-Reporting output in DAQ makes use of a report template.
-
-An example of the report template is stored in [```qualification/report_template.md```](https://github.com/arupiot/daq/blob/master/qualification/report_template.md)
-
-## Physical device description 
-
-
+2. having [[set up the DAQ dashboard]] (optional)
 
 ## Set up DAQ in test lab mode
 
 To set up DAQ in test lab mode, follow the tutorial [[Using DAQ with an OpenFlow switch]].
 
-## Configure DAQ and select the tests
+## Set up reporting
 
-TODO
+Reporting output in DAQ makes use of a report template.
 
-### First DAQ run to make DAQ generate the device folder
+An example of the report template is stored in [`qualification/report_template.md`](https://github.com/arupiot/daq/blob/master/qualification/report_template.md)
 
-TODO
+Copy the report template to the `local/site/` folder:
 
-1. connect device to the DAQ system, either using the USB ethernet adapter or plugging it to the switch (provided the local/system.conf configuration is appropriate)
+```
+cp qualification/report_template.md local/site/
+```
+
+## Edit the physical device description 
+
+To set up the physical device description, do a first DAQ dry run to make it generate the device folder.
+
+1. connect device to the DAQ system, plugging it a switch port (provided the local/system.conf configuration is appropriate)
 2. `cmd/run -s`
 3. check that `local/site/mac_addr/############` has been created, where `############` is the MAC address of the connected device
+
+Then...
+
+2. `cp qualification/system_module_config.json local/site/module_config.json`
+3. `cp qualification/device_module_config.json local/site/mac_addrs/############/module_config.json` where `############` is the MAC address of the connected device being tested
+
+
+## Select the tests
 
 ### Setup and edit configuration files to set up reporting, device information and select tests
 
 TODO 
 
-1. `cp misc/test_site/report_template.md local/site/`
-2. `cp qualification/system_module_config.json local/site/module_config.json`
-3. `cp qualification/device_module_config.json local/site/mac_addrs/############/module_config.json` where `############` is the MAC address of the connected device being tested
+
 4. add this line `host_tests=misc/all_tests.conf` to `local/system.conf` to include all tests
 5. edit the `local/site/report_template.md`, `local/site/module_config.json` and `local/site/mac_addrs/############/module_config.json` according to your needs (enable/disable tests, edit operator name, device information etc.)
 
