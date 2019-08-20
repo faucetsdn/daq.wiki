@@ -3,7 +3,9 @@ This configuration is also referred to as [Test Lab Setup](https://github.com/fa
 
 You will also put DAQ in "no_test" or "network" mode so that the devices can be accessed for troubleshooting or configuration purposes.
 
-## Physical network switch
+The Faucet SDN projects has an up-to-date [list of tested physical switches](https://docs.faucet.nz/en/latest/vendors/index.html) from different vendors that can be useful to select a suitable product.
+
+## Physical network switches
 
 The following OpenFlow network switches have been tested:
 
