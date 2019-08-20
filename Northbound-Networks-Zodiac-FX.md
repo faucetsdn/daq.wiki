@@ -188,4 +188,4 @@ sec_port=3
 
 TODO
 
-Go to the next tutorial > [[MUD files and ACLs]]
+Go to the next tutorial > [[Allied Telesis x230]]
