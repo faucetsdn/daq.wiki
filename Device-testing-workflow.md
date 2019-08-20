@@ -16,9 +16,15 @@ The prerequisites for this tutorial are:
 1. a good understanding of to set up and run DAQ
 2. having [[set up the DAQ dashboard]]
 
+## Reporting
+
+Reporting output in DAQ makes use of a report template.
+
+An example of the report template is stored in [```qualification/report_template.md```](https://github.com/arupiot/daq/blob/master/qualification/report_template.md)
+
 ## Physical device description 
 
-TODO
+
 
 ## Set up DAQ in test lab mode
 
