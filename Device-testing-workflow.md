@@ -75,22 +75,57 @@ Add a `"device_type": "type_of_device"` line inside your local/site/mac_addrs/##
 
 ## Select the tests
 
-TODO 
+To include all the tests to the DAQ execution, add the line `host_tests=misc/all_tests.conf` to `local/system.conf`.
 
-1. add this line `host_tests=misc/all_tests.conf` to `local/system.conf` to include all tests
-2. edit the `local/site/report_template.md`, `local/site/module_config.json` and `local/site/mac_addrs/############/module_config.json` according to your needs (enable/disable tests, edit operator name, device information etc.)
+If these tests have not been built yet, run `cmd/build` from the `daq` folder.
 
+Edit the `local/site/module_config.json` and `local/site/mac_addrs/############/module_config.json` according to your needs (enable/disable test module, edit operator name, etc.).
+
+The [`local/site/module_config.json`](https://github.com/arupiot/daq/blob/master/qualification/system_module_config.json) includes test configuration information for quality assurance in the "`process`", "`report`" and "`tests`" JSON objects.
+
+It also includes a "`modules`" JSON object to enable or disable test modules at a system level.
+
+The [`local/site/mac_addrs/############/module_config.json`](console.cloud.google.com/projectselector/appengine?authuser=2&organizationId=911891649877&supportedpurview=project) that has been edited in the previous step also has a "`modules`" JSON object to enable or disable test modules at a device level.
+It also includes a "`servers`" JSON object to specify which ports are expected to be enabled or disabled on the device. This will need to be edited according to the expected project/device requirements.
+
+All these files can also be edited in the web user interface by clicking on the DAQ site name for system wide settings and on the device MAC address for device specific settings.
+
+TODO: add snapshots of web user interface.
 
 ## Tests execution
 
-TODO
+The tests can now be executed in single shot mode:
 
-`cmd/run -s` or `cmd/run -n` and trigger the test using the web UI.
+`cmd/run -s` 
+
+or in continuous testing mode:
+
+`cmd/run`
+
+Optionally, if the web user interface has been set up, DAQ can be run in "no test mode" with the following command:
+
+`cmd/run -n` 
+
+This will initialise all the connected devices and wait for the tests to be triggered by clicking on the purple button/table cell next to the switch port number.
 
 ## Report output
 
-Check inside `inst/reports` to get the device report (for example `inst/reports/report_9a02571e8f00_2019-06-24T115221+0000.md`).
+Once the tests have completed, check inside `inst/reports` to get the device report (for example `inst/reports/report_9a02571e8f00_2019-06-24T115221+0000.md`).
 
-## Report upload to project repository
+The last report is also saved in the `local/site/mac_addrs/############/` folder.
+
+Optionally, if the web user interface has been set up, the report is linked in the last column of the DAQ testing table.
+
+## Report editing
+
+The report is saved as a markdown file that can be further edited to include additional summary notes.
+
+## Upload the report to a git repository
+
+Optionally, the report can be uploaded to a code repository that supports revision history.
+
+## Report conversion to PDF format
+
+It is possible to convert the report from markdown to PDF so that it can be distributed and stored on a different system.
 
 TODO
