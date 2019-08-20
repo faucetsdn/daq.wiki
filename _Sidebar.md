@@ -4,6 +4,8 @@
         * [[Getting started with DAQ]]
         * [[Set up the DAQ dashboard]]
         * [[Using DAQ with an OpenFlow switch]]
+            * [[Northbound Networks Zodiac FX]]
+            * [[Allied Telesis x230]]
         * [[Device testing workflow]]
     * [[MUD file specification and flow testing]]
         * [[MUD files and ACLs]]
