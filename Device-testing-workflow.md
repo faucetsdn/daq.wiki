@@ -11,7 +11,10 @@ You will:
 
 ## Prerequisites
 
-TODO
+The prerequisites for this tutorial are:
+
+1. a good understanding of to set up and run DAQ
+2. having [[set up the DAQ dashboard]]
 
 ## Physical device description 
 
@@ -19,7 +22,7 @@ TODO
 
 ## Set up DAQ in test lab mode
 
-TODO
+To set up DAQ in test lab mode, follow the tutorial [[Using DAQ with an OpenFlow switch]].
 
 ## Configure DAQ and select the tests
 
