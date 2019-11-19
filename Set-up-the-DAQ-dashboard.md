@@ -66,7 +66,19 @@ Goto the 'daq/firebase/` directory.
 
 Run `firebase use --add` to set the GCP project to use (as created above).
 
-Run `firebase deploy` to deploy the necessary parts of the system.
+Follow the relevant parts of the https://console.firebase.google.com/
+
+Select your project. Select "+ Add app" Select "</>" (Web) Use a clever nickname and register app.
+
+Copy the `var firebaseConfig = { ... }` snippet to `local/firebase_config.js`
+
+Add an API Key Restriction for an HTTP Referrer, which will be the https:// address of the daq hosted web app.
+
+Enable Google sign-in from https://console.firebase.google.com/
+
+Select your project. Select "Authentication" Select "Sign-in method" Enable "Google" sign-in.
+
+Run `firebase/deploy.sh` to deploy the necessary parts of the system.
 
 Follow the link to the indicated _Hosting URL_ to see the newly installed pages.
 
