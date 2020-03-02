@@ -1,6 +1,6 @@
 In this tutorial we will be using the [Allied Telesis x230-18GP](https://www.alliedtelesis.com/products/switches/x230-18gp) network switch.
 
-<img alt="Allied Telesis x230-18GP" src="https://www.alliedtelesis.com/sites/default/files/products/switches/images/large/x230-18gp_angle_reduced_640px.pngg" width="80%" height="80%">
+<img alt="Allied Telesis x230-18GP" src="https://www.alliedtelesis.com/sites/default/files/products/switches/images/large/x230-18gp_angle_reduced_640px.png" width="80%" height="80%">
 
 This is a 16 x 10/100/1000T PoE+ ports network switch that supports OpenFlow.
 
