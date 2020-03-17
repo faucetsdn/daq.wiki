@@ -42,7 +42,7 @@ After login, the switch shows the normal prompt.
 awplus>
 ```
 
-Enter the commande `enable` to turn on privileged mode, so that the privileged mode prompt below appears. Note the `#` character at the end.
+Enter the command `enable` to turn on privileged mode, so that the privileged mode prompt below appears. Note the `#` character at the end.
 
 ```
 awplus#
@@ -50,6 +50,152 @@ awplus#
 
 The `?` command will give you a list of commands you can use to configure the device. 
 
-TO BE CONTINUED ...
+Now enter the following command: `configure terminal`. The prompt will change to this:
+
+```
+awplus(config)#
+```
+
+In privileged configuration mode it will be possible to configure the switch to use OpenFlow.
+
+Use the following commands to create an OpenFlow native VLAN:
+
+```
+awplus (config)# vlan database
+awplus (config-vlan)# vlan 4090
+```
+
+Now set up an IP address for the Control Plane for vlan1:
+
+```
+awplus (config)# interface vlan1
+awplus (config-if)# ip address 192.168.1.1/24
+```
+
+Configure the Faucet controller using TCP port 6653: 
+```
+awplus (config)# openflow controller tcp 192.168.1.10 6653
+```
+
+Optionally configure the Gauge controller on TCP port 6654:
+```
+awplus (config)# openflow controller tcp 192.168.1.10 6654
+```
+
+You can also specify a controller name with the optional <name> parameter using the command below:
+```
+awplus (config)# openflow controller daqcontroller tcp 192.168.1.10 6653
+```
+
+Set up a dedicated native VLAN the OpenFlow ports. The OpenFlow native VLAN must be created before it is set.
+The VLAN ID for this native VLAN must be different from the native VLAN for control plane.
+```
+awplus (config)# openflow native vlan 4090
+```
+
+Now enable OpenFlow on the desired ports. In the example below we enable all the 16 ports.
+```
+awplus (config)# interface port1.0.1-1.0.16
+awplus (config-if)# openflow
+```
+
+Disable the Spanning Tree globally:
+```
+awplus (config)# no spanning-tree rstp enable
+```
+
+Disable Loop protection detection globally:
+```
+awplus (config)# no loop-protection loop-detect
+```
+
+OpenFlow requires that ports under its control do not send any control traffic so it is better to disable RSTP and IGMP Snooping TCN Query Solicitation.
+```
+awplus (config)# interface vlan4090
+awplus (config-if)# no ip igmp snooping tcn query solicit
+```
+
+To save the configuration exit configuration mode with `exit` and save the configuration with `write`.
+
+```
+awplus (config)# exit
+awplus# write
+```
+
+By typing `show openflow config` you can show the openflow configuration:
+
+```
+awplus#show openflow config
+2c2682da-405e-4aff-8cea-efe6506ab08a
+    Bridge "of0"
+        Controller "tcp:192.168.1.10:6653"
+        Controller "tcp:192.168.1.10:6654"
+        fail_mode: secure
+        Port "port1.0.12"
+            Interface "port1.0.12"
+                type: system
+                options: {ifindex="5012", mtu="1500", native_vlan="4090"}
+        Port "port1.0.13"
+            Interface "port1.0.13"
+                type: system
+                options: {ifindex="5013", mtu="1500", native_vlan="4090"}
+        Port "port1.0.11"
+            Interface "port1.0.11"
+                type: system
+                options: {ifindex="5011", mtu="1500", native_vlan="4090"}
+        Port "port1.0.2"
+            Interface "port1.0.2"
+                type: system
+                options: {ifindex="5002", mtu="1500", native_vlan="4090"}
+        Port "port1.0.9"
+            Interface "port1.0.9"
+                type: system
+                options: {ifindex="5009", mtu="1500", native_vlan="4090"}
+        Port "of0"
+            Interface "of0"
+                type: internal
+        Port "port1.0.5"
+            Interface "port1.0.5"
+                type: system
+                options: {ifindex="5005", mtu="1500", native_vlan="4090"}
+        Port "port1.0.10"
+            Interface "port1.0.10"
+                type: system
+                options: {ifindex="5010", mtu="1500", native_vlan="4090"}
+        Port "port1.0.15"
+            Interface "port1.0.15"
+                type: system
+                options: {ifindex="5015", mtu="1500", native_vlan="4090"}
+        Port "port1.0.8"
+            Interface "port1.0.8"
+                type: system
+                options: {ifindex="5008", mtu="1500", native_vlan="4090"}
+        Port "port1.0.3"
+            Interface "port1.0.3"
+                type: system
+                options: {ifindex="5003", mtu="1500", native_vlan="4090"}
+        Port "port1.0.4"
+            Interface "port1.0.4"
+                type: system
+                options: {ifindex="5004", mtu="1500", native_vlan="4090"}
+        Port "port1.0.1"
+            Interface "port1.0.1"
+                type: system
+                options: {ifindex="5001", mtu="1500", native_vlan="4090"}
+        Port "port1.0.14"
+            Interface "port1.0.14"
+                type: system
+                options: {ifindex="5014", mtu="1500", native_vlan="4090"}
+        Port "port1.0.7"
+            Interface "port1.0.7"
+                type: system
+                options: {ifindex="5007", mtu="1500", native_vlan="4090"}
+        Port "port1.0.6"
+            Interface "port1.0.6"
+                type: system
+                options: {ifindex="5006", mtu="1500", native_vlan="4090"}
+```
+
+TO BE COMPLETED
 
 Go to the next tutorial > [[Cisco 9300]]
