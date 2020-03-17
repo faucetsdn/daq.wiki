@@ -32,31 +32,23 @@ Open a serial console. On Linux or MacOS you can use this command (if the serial
 screen /dev/ttyUSB0 9600
 ```
 
+The previous command opens a console terminal. Hit the Enter key a couple of times and you'll see the x230 login prompt. Enter username and password. The default username is `manager` and the default password is `friend`.
+
 ## Configuration of the Allied Telesis x230 network switch
 
-The previous command opens a console terminal. Hit the Enter key a couple of times and you'll see the x230 prompt:
+After login, the switch shows the normal prompt.
+
+```
+awplus>
+```
+
+Enter the commande `enable` to turn on privileged mode, so that the privileged mode prompt below appears. Note the `#` character at the end.
 
 ```
 awplus#
 ```
 
-The `help` command will give you a list of commands you can use to configure the device. Type the `config` command;
-
-```
-config
-```
-
-This will put the device in configuration mode, as shown by the prompt:
-
-```
-awplus (config)#
-```
-
-Now show the configuration with the following command:
-
-```
-show config
-```
+The `?` command will give you a list of commands you can use to configure the device. 
 
 TO BE CONTINUED ...
 
