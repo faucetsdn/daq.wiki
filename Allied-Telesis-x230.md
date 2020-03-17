@@ -196,6 +196,68 @@ awplus#show openflow config
                 options: {ifindex="5006", mtu="1500", native_vlan="4090"}
 ```
 
-TO BE COMPLETED
+## DAQ configuration 
+
+Now is the time to configure DAQ to use the networks switch.
+
+Connect two USB ethernet adapters to your computer and ensure that the ethernet cables connected to the USB ethernet adapters are attached to ports 15 and 16 of the network switch. 
+We will use port 16 for the control plane and port 15 for the data plane.
+
+Edit `local/system.conf`:
+
+```
+nano local/system.conf
+```
+
+and input the following configuration:
+
+```
+# DAQ configuration for the Allied Telesis x230 switch
+
+# Load defaults.
+source misc/system.conf
+
+# Description description for dashboard.
+site_description="Allied Telesis x230"
+
+# Network switch configuration.
+ext_dpid=0x42
+ext_ctrl=enx645aedf40df6
+ext_intf=enxb49cdff3015b
+ext_ofpt=6653
+ext_ofip=192.168.1.10/24
+ext_addr=192.168.1.1
+sec_port=15
+```
+
+Make sure that the network interfaces indicated in the `ext_ctrl` and `ext_intf` fields are the appropriate network interfaces of the USB ethernet adapters. If in doubt use the `ifconfig` command to figure out the correct port.
+
+Test that the configuration works by executing the following command:
+
+```
+bin/physical_sec
+```
+
+If all goes well you should see something looking like the text below:
+
+```
+Activating venv
+Loading config from local/system.conf into inst/config/system.conf
+Cleaning switch bridge, if any...
+Configuring control interface enx645aedf40df6 at 192.168.1.10/24
+Checking external connection to 192.168.1.1
+PING 192.168.1.1 (192.168.1.1) 56(84) bytes of data.
+64 bytes from 192.168.1.1: icmp_seq=1 ttl=64 time=9.95 ms
+64 bytes from 192.168.1.1: icmp_seq=2 ttl=64 time=2.46 ms
+
+--- 192.168.1.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 2.468/6.211/9.955/3.744 ms
+
+DAQ autoclean ip link set down dev enx645aedf40df6
+Done with physical switch configuration.
+```
+
+Congratulations, you have configured successfully your AT x230 OpenFlow switch for DAQ!
 
 Go to the next tutorial > [[Cisco 9300]]
