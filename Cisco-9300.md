@@ -41,4 +41,102 @@ Open a serial console. On Linux or MacOS you can use this command (if the serial
 screen /dev/ttyACM0 9600
 ```
 
+The previous command opens a console terminal. Hit the Enter key a couple of times and you'll see the x230 login prompt. Enter username and password. The default username is `manager` and the default password is `friend`.
 
+## Configuration of the Cisco Catalyst 9300 network switch
+
+If this is the first time you are configuring the switch, a few things will be asked:
+
+```
+Would you like to enter the initial configuration dialog? [yes/no]: yes
+
+At any point you may enter a question mark '?' for help.
+Use ctrl-c to abort configuration dialog at any prompt.
+Default settings are in square brackets '[]'.
+
+Basic management setup configures only enough connectivity
+for management of the system, extended setup will ask you
+to configure each interface on the system.
+
+Would you like to enter basic management setup? [yes/no]: yes
+
+Enter host name [Switch]: daq-switch
+
+Enter enable secret: cisco
+
+Enter enable password: cisco
+
+Enter virtual terminal password: cisco
+
+Configure SNMP Network Management? [no]: no
+
+```
+
+In the example above the name of the switch has been set as **daq-switch** and all the passwords have been set as **cisco**.
+
+The next step is to reboot the switch and enable the OpenFlow features on the switch.
+
+From the console
+
+```
+daq-switch>
+```
+
+enter the command `enable` to turn on privileged mode, so that the privileged mode prompt below appears. Note the `#` character at the end and that you will have to enter the *enable* password that you have set earlier.
+
+```
+daq-switch#
+```
+
+Now reboot the switch with the `reload` command.
+
+```
+daq-switch#reload
+```
+
+Wait until the switch has rebooted and type the following commands to enable the OpenFlow features:
+
+```
+daq-switch> enable
+Password:
+daq-switch#
+daq-switch#configure terminal
+daq-switch(config)#boot mode ?
+openflow  openflow forwarding mode
+
+daq-switch(config)#boot mode openflow
+Changes to the boot mode preferences have been stored,
+but it cannot take effect until the next reload.
+Use "show boot mode" to check the boot mode currently
+active.
+daq-switch(config)#end
+
+daq-switch#show boot mode
+System initialized in normal switching mode
+System configured to boot in openflow forwarding mode
+
+Reload required to boot switch in configured boot mode.
+```
+
+The switch is now configured to boot in OpenFlow forwarding mode, but it needs to be rebooted to enable this feature:
+
+```
+daq-switch#reload
+```
+
+Wait for the reboot process to complete and the enter the following commands to configure the management interface communicate with controller. The **management interface** is the one marked in yellow colour behind the switch. 
+
+<img alt="Back of Cisco Catalyst 9300 Series" src="https://user-images.githubusercontent.com/1533891/78036064-ca395b80-7361-11ea-88b1-9cbd3be9e9af.jpg" width="100%" height="100%">
+
+```
+daq-switch>enable
+Password:
+daq-switch#
+daq-switch#configure terminal
+daq-switch(config)#interface GigabitEthernet0/0
+daq-switch(config-if)#vrf forwarding Mgmt-vrf
+daq-switch(config-if)#ip address 192.168.0.41 255.255.255.0
+daq-switch(config-if)#negotiation auto
+daq-switch(config-if)#end
+daq-switch#
+```
