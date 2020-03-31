@@ -12,10 +12,10 @@ In order to program the x230 switch, connect the USB mini or serial to RJ45 cabl
 
 The USB mini cable can be connected to the USB console port located in the front of the switch, indicated with the number (2) in the image below.
 
-<img alt="Front of Cisco Catalyst 9300 Series" src="https://thegioimang.vn/data/upload/CISCO-C9300-24P-E-FRONT-01-1514952089-.jpg" width="100%" height="100%">
+<img alt="Front of Cisco Catalyst 9300 Series" src="https://user-images.githubusercontent.com/1533891/78036019-ba217c00-7361-11ea-8d13-33419cb8df2e.jpg" width="100%" height="100%">
 
 
-The serial to RJ45 cable can be connected to the console RJ45 port at the back of the switch, indicated with the blue colour in the left side of the image below.
+The serial to RJ45 cable can be connected to the console RJ45 port at the back of the switch, indicated with the blue colour in the area indicated with the number (1) in the image below.
 
-<img alt="Back of Cisco Catalyst 9300 Series" src="https://sc01.alicdn.com/kf/HTB1m252jnZmx1VjSZFGq6yx2XXaY/238068773/HTB1m252jnZmx1VjSZFGq6yx2XXaY.jpg" width="100%" height="100%">
+<img alt="Back of Cisco Catalyst 9300 Series" src="https://user-images.githubusercontent.com/1533891/78036064-ca395b80-7361-11ea-88b1-9cbd3be9e9af.jpg" width="100%" height="100%">
 
