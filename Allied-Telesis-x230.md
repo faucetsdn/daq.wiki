@@ -20,7 +20,7 @@ The serial connection settings for the communication to the switch are these:
 * Stop bits: 1
 * Flow control: None 
 
-First, let's find the name of the Zodiac FX USB interface:
+First, let's find the name of the USB interface:
 
 ```
 ls /dev/tty*
