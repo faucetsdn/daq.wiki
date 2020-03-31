@@ -94,13 +94,18 @@ Now reboot the switch with the `reload` command.
 daq-switch#reload
 ```
 
-Wait until the switch has rebooted and type the following commands to enable the OpenFlow features:
+Wait until the switch has rebooted and type the following commands to assign an IP address to the management port and to enable the OpenFlow features:
 
 ```
 daq-switch> enable
 Password:
 daq-switch#
 daq-switch#configure terminal
+daq-switch(config)#interface GigabitEthernet0/0
+daq-switch(config-if)#vrf forwarding Mgmt-vrf
+daq-switch(config-if)#ip address 192.168.10.10 255.255.255.0
+daq-switch(config-if)#negotiation auto
+daq-switch(config-if)#exit
 daq-switch(config)#boot mode ?
 openflow  openflow forwarding mode
 
@@ -149,8 +154,8 @@ daq-switch#configure terminal
 daq-switch(config)#feature openflow
 daq-switch(config)#openflow
 daq-switch(config-openflow)#switch 1 pipeline 1
-daq-switch(config-openflow-switch)#controller ipv4 192.168.0.91 port 6653 vrf Mgmt-vrf security none
-daq-switch(config-openflow-switch)#controller ipv4 192.168.0.91 port 6654 vrf Mgmt-vrf security none
+daq-switch(config-openflow-switch)#controller ipv4 192.168.10.11 port 6653 vrf Mgmt-vrf security none
+daq-switch(config-openflow-switch)#controller ipv4 192.168.10.11 port 6654 vrf Mgmt-vrf security none
 daq-switch(config-openflow-switch)#datapath-id 0xABCDEF1234
 daq-switch(config-openflow-switch)#end
 daq-switch#
@@ -255,3 +260,72 @@ Logical Switch Context
      GigabitEthernet1/0/3
 ```
 
+## DAQ configuration 
+
+Now is the time to configure DAQ to use the networks switch.
+
+Connect two USB ethernet adapters to your computer and ensure that the ethernet cables connected to the USB ethernet adapters are attached to the management port at the back of the switch for the control plane connection and to port 24 of the network switch for the data plane connection. 
+
+Edit `local/system.conf`, for instance using `nano`:
+
+```
+nano local/system.conf
+```
+
+and input the following configuration:
+
+```
+# DAQ configuration for the Cisco Catalyst 9300 switch
+
+# Load defaults.
+source misc/system.conf
+
+# Description for dashboard.
+site_description="Cisco Catalyst 9300"
+
+# Network switch configuration.
+ext_dpid=0xABCDEF1234
+ext_ctrl=enx645aedf40df6
+ext_intf=enxb49cdff3015b
+ext_ofpt=6653
+ext_ofip=192.168.10.11/24
+ext_addr=192.168.10.10
+ext_loip=192.168.10.@/24
+sec_port=24
+
+host_tests=misc/all_tests.conf
+
+switch_model=CISCO_9300
+```
+
+Make sure that the network interfaces indicated in the `ext_ctrl` and `ext_intf` fields are the appropriate network interfaces of the USB ethernet adapters. If in doubt use the `ifconfig` command to figure out the correct port.
+
+Test that the configuration works by executing the following command:
+
+```
+bin/physical_sec
+```
+
+If all goes well you should see something looking like the text below:
+
+```
+Activating venv
+Loading config from local/system.conf into inst/config/system.conf
+Cleaning switch bridge, if any...
+Configuring control interface enx645aedf40df6 at 192.168.10.11/24
+Checking external connection to 192.168.10.10
+PING 192.168.10.10 (192.168.10.10) 56(84) bytes of data.
+64 bytes from 192.168.10.10: icmp_seq=1 ttl=255 time=0.309 ms
+64 bytes from 192.168.10.10: icmp_seq=2 ttl=255 time=0.417 ms
+
+--- 192.168.10.10 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1011ms
+rtt min/avg/max/mdev = 0.309/0.363/0.417/0.054 ms
+
+DAQ autoclean ip link set down dev enx645aedf40df6
+Done with physical switch configuration.
+```
+
+Congratulations, you have configured successfully your Cisco Catalyst 9300 switch for DAQ!
+
+Go to the next tutorial > [[Device testing workflow]]
