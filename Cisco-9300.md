@@ -140,3 +140,118 @@ daq-switch(config-if)#negotiation auto
 daq-switch(config-if)#end
 daq-switch#
 ```
+
+The next step is to configure the OpenFlow feature and controller connectivity, setting up the port numbers for faucet and gauge and the datapath-id:
+
+```
+daq-switch#
+daq-switch#configure terminal
+daq-switch(config)#feature openflow
+daq-switch(config)#openflow
+daq-switch(config-openflow)#switch 1 pipeline 1
+daq-switch(config-openflow-switch)#controller ipv4 192.168.0.91 port 6653 vrf Mgmt-vrf security none
+daq-switch(config-openflow-switch)#controller ipv4 192.168.0.91 port 6654 vrf Mgmt-vrf security none
+daq-switch(config-openflow-switch)#datapath-id 0xABCDEF1234
+daq-switch(config-openflow-switch)#end
+daq-switch#
+```
+
+The final configuration steps for the switch are the following. This disables DTP and keepalives for GigabitEthernet1/0/1-24. This is for a 24 ports network switch, so adjust the range to 1-48 if your switch has 48 ports.
+
+```
+daq-switch(config)#interface range GigabitEthernet1/0/1-24
+daq-switch(config-if-range)#switchport mode trunk
+daq-switch(config-if-range)#switchport nonegotiate
+daq-switch(config-if-range)#spanning-tree bpdufilter enable
+daq-switch(config-if-range)#no keepalive
+daq-switch(config-if-range)#exit
+```
+
+It is now a good time to save the configuration:
+
+```
+daq-switch#copy running-config startup-config
+```
+
+Use the following command to check the OpenFlow configuration:
+
+```
+daq-switch#show openflow switch 1
+Logical Switch Context
+  Id: 1
+  Switch type: Forwarding
+  Pipeline id: 1
+  Data plane: secure
+  Table-Miss default: drop
+  Configured protocol version: Negotiate
+  Config state: no-shutdown
+  Working state: enabled
+  Rate limit (packet per second): 0
+  Burst limit: 0
+  Max backoff (sec): 8
+  Probe interval (sec): 5
+  TLS local trustpoint name: not configured
+  TLS remote trustpoint name: not configured
+  Logging flow changes: Disabled
+  Stats collect interval (sec): 5
+  Stats collect Max flows: 9216
+  Stats collect period (sec):  1
+  Minimum flow idle timeout (sec):  10
+  OFA Description: 
+     Manufacturer: Cisco Systems, Inc.
+     Hardware: C9300-24P
+     Software: Cisco IOS Software [Gibraltar], Catalyst L3 Switch Software (CAT9K_IOSXE), Version 16.12.02, RELEASE SOFTWARE (fc1)| openvswitch 2.1
+     Serial Num: FCW2401C0ST
+     DP Description: arup-daq-lab:sw1
+  OF Features: 
+     DPID: 0x000000ABCDEF1234
+     Number of tables: 9
+     Number of buffers: 256
+     Capabilities: FLOW_STATS TABLE_STATS PORT_STATS
+  Controllers: 
+     192.168.10.11:6653, Protocol: TCP, VRF: Mgmt-vrf
+     192.168.10.11:6654, Protocol: TCP, VRF: Mgmt-vrf
+  Interfaces: 
+     GigabitEthernet1/0/2
+     GigabitEthernet1/0/4
+     GigabitEthernet1/0/5
+     GigabitEthernet1/0/6
+     GigabitEthernet1/0/7
+     GigabitEthernet1/0/8
+     GigabitEthernet1/0/9
+     GigabitEthernet1/0/10
+     GigabitEthernet1/0/11
+     GigabitEthernet1/0/12
+     GigabitEthernet1/0/13
+     GigabitEthernet1/0/14
+     GigabitEthernet1/0/15
+     GigabitEthernet1/0/16
+     GigabitEthernet1/0/17
+     GigabitEthernet1/0/18
+     GigabitEthernet1/0/19
+     GigabitEthernet1/0/20
+     GigabitEthernet1/0/21
+     GigabitEthernet1/0/22
+     GigabitEthernet1/0/23
+     GigabitEthernet1/0/24
+     GigabitEthernet1/1/1
+     GigabitEthernet1/1/2
+     GigabitEthernet1/1/3
+     GigabitEthernet1/1/4
+     TenGigabitEthernet1/1/1
+     TenGigabitEthernet1/1/2
+     TenGigabitEthernet1/1/3
+     TenGigabitEthernet1/1/4
+     TenGigabitEthernet1/1/5
+     TenGigabitEthernet1/1/6
+     TenGigabitEthernet1/1/7
+     TenGigabitEthernet1/1/8
+     FortyGigabitEthernet1/1/1
+     FortyGigabitEthernet1/1/2
+     TwentyFiveGigE1/1/1
+     TwentyFiveGigE1/1/2
+     AppGigabitEthernet1/0/1
+     GigabitEthernet1/0/1
+     GigabitEthernet1/0/3
+```
+
