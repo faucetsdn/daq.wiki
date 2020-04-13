@@ -290,7 +290,7 @@ ext_intf=enxb49cdff3015b
 ext_ofpt=6653
 ext_ofip=192.168.10.11/24
 ext_addr=192.168.10.10
-ext_loip=192.168.10.@/24
+ext_loip=192.168.10.%d/24
 sec_port=24
 
 host_tests=misc/all_tests.conf
