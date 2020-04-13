@@ -64,9 +64,9 @@ Enter host name [Switch]: daq-switch
 
 Enter enable secret: cisco
 
-Enter enable password: cisco
+Enter enable password: password
 
-Enter virtual terminal password: cisco
+Enter virtual terminal password: 
 
 Configure SNMP Network Management? [no]: no
 
