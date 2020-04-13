@@ -175,6 +175,9 @@ ext_ofip=192.168.100.8/24
 # External switch IP address (used to verify the connection).
 ext_addr=192.168.100.99
 
+# Enable access to the switch control plane.
+ext_loip=192.168.100.%d/24
+
 # Port of secondary (external) switch for the data-plane uplink (defaults to 7).
 sec_port=3
 
