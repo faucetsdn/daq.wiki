@@ -227,6 +227,7 @@ ext_intf=enxb49cdff3015b
 ext_ofpt=6653
 ext_ofip=192.168.1.10/24
 ext_addr=192.168.1.1
+ext_loip=192.168.1.%d/24
 sec_port=15
 ```
 
