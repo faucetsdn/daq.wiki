@@ -69,22 +69,22 @@ Now set up an IP address for the Control Plane for vlan1:
 
 ```
 awplus (config)# interface vlan1
-awplus (config-if)# ip address 192.168.1.1/24
+awplus (config-if)# ip address 192.168.10.10/24
 ```
 
 Configure the Faucet controller using TCP port 6653: 
 ```
-awplus (config)# openflow controller tcp 192.168.1.10 6653
+awplus (config)# openflow controller tcp 192.168.10.11 6653
 ```
 
 Optionally configure the Gauge controller on TCP port 6654:
 ```
-awplus (config)# openflow controller tcp 192.168.1.10 6654
+awplus (config)# openflow controller tcp 192.168.10.11 6654
 ```
 
 You can also specify a controller name with the optional <name> parameter using the command below:
 ```
-awplus (config)# openflow controller daqcontroller tcp 192.168.1.10 6653
+awplus (config)# openflow controller daqcontroller tcp 192.168.10.11 6653
 ```
 
 Set up a dedicated native VLAN the OpenFlow ports. The OpenFlow native VLAN must be created before it is set.
@@ -128,8 +128,8 @@ By typing `show openflow config` you can show the openflow configuration:
 awplus#show openflow config
 2c2682da-405e-4aff-8cea-efe6506ab08a
     Bridge "of0"
-        Controller "tcp:192.168.1.10:6653"
-        Controller "tcp:192.168.1.10:6654"
+        Controller "tcp:192.168.10.11:6653"
+        Controller "tcp:192.168.10.11:6654"
         fail_mode: secure
         Port "port1.0.12"
             Interface "port1.0.12"
@@ -225,9 +225,9 @@ ext_dpid=0x42
 ext_ctrl=enx645aedf40df6
 ext_intf=enxb49cdff3015b
 ext_ofpt=6653
-ext_ofip=192.168.1.10/24
-ext_addr=192.168.1.1
-ext_loip=192.168.1.%d/24
+ext_ofip=192.168.10.11/24
+ext_addr=192.168.10.10
+ext_loip=192.168.10.%d/24
 sec_port=15
 ```
 
@@ -245,11 +245,11 @@ If all goes well you should see something looking like the text below:
 Activating venv
 Loading config from local/system.conf into inst/config/system.conf
 Cleaning switch bridge, if any...
-Configuring control interface enx645aedf40df6 at 192.168.1.10/24
-Checking external connection to 192.168.1.1
-PING 192.168.1.1 (192.168.1.1) 56(84) bytes of data.
-64 bytes from 192.168.1.1: icmp_seq=1 ttl=64 time=9.95 ms
-64 bytes from 192.168.1.1: icmp_seq=2 ttl=64 time=2.46 ms
+Configuring control interface enx645aedf40df6 at 192.168.10.11/24
+Checking external connection to 192.168.10.10
+PING 192.168.1.1 (192.168.10.10) 56(84) bytes of data.
+64 bytes from 192.168.10.10: icmp_seq=1 ttl=64 time=9.95 ms
+64 bytes from 192.168.10.10: icmp_seq=2 ttl=64 time=2.46 ms
 
 --- 192.168.1.1 ping statistics ---
 2 packets transmitted, 2 received, 0% packet loss, time 1001ms
