@@ -172,6 +172,16 @@ daq-switch(config-if-range)#no keepalive
 daq-switch(config-if-range)#exit
 ```
 
+Enable `telnet` access:
+
+```
+daq-switch(config)#line vty 0 15
+arup-daq-lab(config-line)#transport input telnet 
+daq-switch(config-line)#password password
+daq-switch(config-line)#login authentication admin
+
+```
+
 It is now a good time to save the configuration:
 
 ```
