@@ -140,7 +140,7 @@ daq-switch#
 daq-switch#configure terminal
 daq-switch(config)#interface GigabitEthernet0/0
 daq-switch(config-if)#vrf forwarding Mgmt-vrf
-daq-switch(config-if)#ip address 192.168.0.41 255.255.255.0
+daq-switch(config-if)#ip address 192.168.10.10 255.255.255.0
 daq-switch(config-if)#negotiation auto
 daq-switch(config-if)#end
 daq-switch#
