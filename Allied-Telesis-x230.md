@@ -69,7 +69,7 @@ Now set up an IP address for the Control Plane for vlan1:
 
 ```
 awplus (config)# interface vlan1
-awplus (config-if)# ip address 192.168.10.10/24
+awplus (config-if)# ip address 192.168.10.1/24
 ```
 
 Configure the Faucet controller using TCP port 6653: 
@@ -203,32 +203,39 @@ Now is the time to configure DAQ to use the networks switch.
 Connect two USB ethernet adapters to your computer and ensure that the ethernet cables connected to the USB ethernet adapters are attached to ports 15 and 16 of the network switch. 
 We will use port 16 for the control plane and port 15 for the data plane.
 
-Edit `local/system.conf`:
+Edit `local/system.yaml`:
 
 ```
-nano local/system.conf
+nano local/system.yaml
 ```
 
 and input the following configuration:
 
 ```
-# DAQ configuration for the Allied Telesis x230 switch
+---
+# DAQ lab - Allied Telesis x230 configuration file for DAQ.
 
 # Load defaults.
-source misc/system.conf
+include: config/system/default.yaml
 
-# Description description for dashboard.
-site_description="Allied Telesis x230"
+# Description for dashboard.
+site_description: "DAQ lab - Allied Telesis x230"
 
-# Network switch configuration.
-ext_dpid=0x42
-ext_ctrl=enx645aedf40df6
-ext_intf=enxb49cdff3015b
-ext_ofpt=6653
-ext_ofip=192.168.10.11/24
-ext_addr=192.168.10.10
-ext_loip=192.168.10.%d/24
-sec_port=15
+# Physical switch setup
+switch_setup:
+  of_dpid: 0x42
+  data_intf: enx645aedf40fb3
+  ctrl_intf: enxb49cdff312cf
+  lo_port: 6653
+  uplink_port: 15
+  lo_addr: 192.168.10.11/24
+  mods_addr: 192.168.10.1%d/24
+  ip_addr: 192.168.10.1
+  model: ALLIED_TELESIS_X230
+  username: manager
+  password: friend
+
+host_tests: config/modules/all.conf
 ```
 
 Make sure that the network interfaces indicated in the `ext_ctrl` and `ext_intf` fields are the appropriate network interfaces of the USB ethernet adapters. If in doubt use the `ifconfig` command to figure out the correct port.
@@ -243,20 +250,28 @@ If all goes well you should see something looking like the text below:
 
 ```
 Activating venv
-Loading config from local/system.conf into inst/config/system.conf
-Cleaning switch bridge, if any...
-Configuring control interface enx645aedf40df6 at 192.168.10.11/24
-Checking external connection to 192.168.10.10
-PING 192.168.1.1 (192.168.10.10) 56(84) bytes of data.
-64 bytes from 192.168.10.10: icmp_seq=1 ttl=64 time=9.95 ms
-64 bytes from 192.168.10.10: icmp_seq=2 ttl=64 time=2.46 ms
+Flattening config from local/system.yaml into inst/config/system.conf
+Running switch setup...
+Pulled cplane_mac b4:9c:df:f3:12:cf from enxb49cdff312cf
+Cleaning old setup...
+[sudo] password for francesco: 
+Creating ovs-link interfaces...
+Creating local-link interfaces...
+Creating local bridge ctrl-br...
+Configuring ctrl-swy with 192.168.10.11/24
+Bridging enxb49cdff312cf to ctrl-br
+Checking external connection to 192.168.10.1
+PING 192.168.10.1 (192.168.10.1) 56(84) bytes of data.
+64 bytes from 192.168.10.1: icmp_seq=1 ttl=64 time=7.15 ms
+64 bytes from 192.168.10.1: icmp_seq=2 ttl=64 time=0.700 ms
 
---- 192.168.1.1 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 1001ms
-rtt min/avg/max/mdev = 2.468/6.211/9.955/3.744 ms
-
-DAQ autoclean ip link set down dev enx645aedf40df6
-Done with physical switch configuration.
+--- 192.168.10.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 999ms
+rtt min/avg/max/mdev = 0.700/3.927/7.154/3.227 ms
+DAQ autoclean ip link del ctrl-pri
+DAQ autoclean ip link del ctrl-swx
+DAQ autoclean ovs-vsctl --if-exists del-br ctrl-br
+Done with switch setup.
 ```
 
 Congratulations, you have configured successfully your AT x230 OpenFlow switch for DAQ!
