@@ -238,7 +238,7 @@ switch_setup:
 host_tests: config/modules/all.conf
 ```
 
-Make sure that the network interfaces indicated in the `ext_ctrl` and `ext_intf` fields are the appropriate network interfaces of the USB ethernet adapters. If in doubt use the `ifconfig` command to figure out the correct port.
+Make sure that the network interfaces indicated in the `ctrl_intf` and `data_intf` fields are the appropriate network interfaces of the USB ethernet adapters. If in doubt use the `ifconfig` command to figure out the correct port.
 
 Test that the configuration works by executing the following command:
 
