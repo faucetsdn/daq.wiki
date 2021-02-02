@@ -69,22 +69,22 @@ Now set up an IP address for the Control Plane for vlan1:
 
 ```
 awplus (config)# interface vlan1
-awplus (config-if)# ip address 192.168.10.1/24
+awplus (config-if)# ip address 192.168.1.1/24
 ```
 
 Configure the Faucet controller using TCP port 6653: 
 ```
-awplus (config)# openflow controller tcp 192.168.10.11 6653
+awplus (config)# openflow controller tcp 192.168.1.11 6653
 ```
 
 Optionally configure the Gauge controller on TCP port 6654:
 ```
-awplus (config)# openflow controller tcp 192.168.10.11 6654
+awplus (config)# openflow controller tcp 192.168.1.11 6654
 ```
 
 You can also specify a controller name with the optional <name> parameter using the command below:
 ```
-awplus (config)# openflow controller daqcontroller tcp 192.168.10.11 6653
+awplus (config)# openflow controller daqcontroller tcp 192.168.1.11 6653
 ```
 
 Set up a dedicated native VLAN the OpenFlow ports. The OpenFlow native VLAN must be created before it is set.
@@ -128,8 +128,8 @@ By typing `show openflow config` you can show the openflow configuration:
 awplus#show openflow config
 2c2682da-405e-4aff-8cea-efe6506ab08a
     Bridge "of0"
-        Controller "tcp:192.168.10.11:6653"
-        Controller "tcp:192.168.10.11:6654"
+        Controller "tcp:192.168.1.11:6653"
+        Controller "tcp:192.168.1.11:6654"
         fail_mode: secure
         Port "port1.0.12"
             Interface "port1.0.12"
@@ -228,9 +228,9 @@ switch_setup:
   ctrl_intf: enxb49cdff312cf
   lo_port: 6653
   uplink_port: 15
-  lo_addr: 192.168.10.11/24
-  mods_addr: 192.168.10.1%d/24
-  ip_addr: 192.168.10.1
+  lo_addr: 192.168.1.11/24
+  mods_addr: 192.168.1.1%d/24
+  ip_addr: 192.168.1.1
   model: ALLIED_TELESIS_X230
   username: manager
   password: friend
@@ -258,14 +258,14 @@ Cleaning old setup...
 Creating ovs-link interfaces...
 Creating local-link interfaces...
 Creating local bridge ctrl-br...
-Configuring ctrl-swy with 192.168.10.11/24
+Configuring ctrl-swy with 192.168.1.11/24
 Bridging enxb49cdff312cf to ctrl-br
-Checking external connection to 192.168.10.1
-PING 192.168.10.1 (192.168.10.1) 56(84) bytes of data.
-64 bytes from 192.168.10.1: icmp_seq=1 ttl=64 time=7.15 ms
-64 bytes from 192.168.10.1: icmp_seq=2 ttl=64 time=0.700 ms
+Checking external connection to 192.168.1.1
+PING 192.168.1.1 (192.168.1.1) 56(84) bytes of data.
+64 bytes from 192.168.1.1: icmp_seq=1 ttl=64 time=7.15 ms
+64 bytes from 192.168.1.1: icmp_seq=2 ttl=64 time=0.700 ms
 
---- 192.168.10.1 ping statistics ---
+--- 192.168.1.1 ping statistics ---
 2 packets transmitted, 2 received, 0% packet loss, time 999ms
 rtt min/avg/max/mdev = 0.700/3.927/7.154/3.227 ms
 DAQ autoclean ip link del ctrl-pri
