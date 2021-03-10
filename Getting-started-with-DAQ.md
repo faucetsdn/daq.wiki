@@ -383,17 +383,17 @@ See below an example of the output, showing the network interface has been regis
 ...
 </pre>
 
-Replace the ```faux:``` entry under ```interfaces``` with ```enx000ec6c32a6f``` in local/system.yaml.
-This configuration file is well documented and you can also take this opportunity to modify the ```site_description```
+In local/system.yaml, replace the ```faux``` entry under ```interfaces``` with the network interface name, which in this example is ```enx000ec6c32a6f``` .  Unlike faux devices, physical interfaces do not have an ```opts``` key, but are rather have a ```port``` key, the value of which must correspond to a virtual port the deviced is attatched to. The corresponding entry looks as follows:
 
 ```
 interfaces:
     enx000ec6c32a6f:
         port: 1
+
 ```
+The default configuration file in a fresh setup of DAQ is as follows.
 
 <pre>
----
 # Base configuration file for DAQ.
 #
 # This setup will create and test one faux device. To specify a real USB
@@ -410,6 +410,28 @@ interfaces:
   faux:
     opts:
 </pre>
+
+With the ammendments to replace the faux device with a phyiscal intercace, the configuration file looks as follows.
+
+
+<pre>
+# Base configuration file for DAQ.
+#
+# This setup will create and test one faux device. To specify a real USB
+# adapter, modify the interfaces entry with the appripriate interface name(s).
+
+# Load defaults.
+include: default.yaml
+
+# Description for dashboard.
+site_description: "Baseline Configuration"
+
+# Faux interface devices
+interfaces:
+    enx000ec6c32a6f:
+        port: 1
+</pre>
+
 
 Now connect a device to the USB ethernet adapter, and execute again the "single shot" tests:
 
@@ -437,19 +459,10 @@ sudo ifconfig
 ...
 </pre>
 
- and include it inside the ```local/system.yaml``` file.
+And include it inside the ```local/system.yaml``` file following the same structure for a phyiscal device mentioned earlier, however the second physical interface will have a ```port``` of ```2```. 
+Then, for a fresh setup of DAQ, the ```local/system.yaml```  for two phyiscal devices looks as follows:
 
 <pre>
-# Base configuration file for DAQ.
-
-# Load defaults.
-source misc/system.conf
-
-# CSV separated list of names to assign to external switch interfaces.
-<b>intf_names=,</b>
-</pre>
-<pre>
----
 # Base configuration file for DAQ.
 #
 # This setup will create and test one faux device. To specify a real USB
